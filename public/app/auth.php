@@ -8,6 +8,7 @@ function login($usuario, $contrasena) {
 
     // Consulta parametrizada
     $sql = "SELECT idUsuario, tipo, contrasena FROM usuarios WHERE usuario = :usuario";
+    // Prepara la consulta
     $stmt = oci_parse($conn, $sql);
     oci_bind_by_name($stmt, ':usuario', $usuario);
     oci_execute($stmt);
